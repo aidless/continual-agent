@@ -1,0 +1,22 @@
+# pytest 配置：本仓的 250 个 test_visible.py 全部位于 dataset/tasks/*/workspace/tests/，
+# 它们是给被评 agent 跑的任务夹具（每个任务自带 workspace 与可见测试），不是本仓的
+# 单元测试。若让裸 pytest 递归收集，必然在别人的工作区代码上报错。
+# 因此把收集范围限定到仓根 tests/（卫生冒烟测试由 ci_hardening 写入），
+# 并在 norecursedirs 里显式排除 dataset/ 与常见 vendored 目录作为双保险。
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [
+    "dataset",
+    "node_modules",
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "site-packages",
+    ".tox",
+    "dist",
+    "build",
+]
